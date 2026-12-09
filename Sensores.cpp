@@ -41,6 +41,7 @@ static const uint16_t DISTANCIA_MAX_VALIDA_MM = 2000;
 static const unsigned long VENTANA_LECTURA_RECIENTE_MS = 250;
 static unsigned long ultimaValidaIzqMs = 0;
 static unsigned long ultimaValidaDerMs = 0;
+static unsigned long ultimaValidaFrenteMs = 0;
 static bool ultimaFrenteValida = false;
 
 static bool configurarSensor(VL53L0X &sensor, int pinXshut, uint8_t nuevaDir) {
@@ -112,6 +113,7 @@ void actualizarSensores() {
       if (leerRawValido(sensorFrente, listoFrente, raw)) {
         distFrenteMm = aplicarOffset(raw, offsetSFRONT);
         ultimaFrenteValida = true;
+        ultimaValidaFrenteMs = millis();
       } else {
         ultimaFrenteValida = false;
       }
@@ -157,7 +159,8 @@ bool lecturaDerReciente() {
 }
 
 bool ultimaLecturaFrenteValida() {
-  return listoFrente && ultimaFrenteValida;
+  return listoFrente && ultimaFrenteValida && (ultimaValidaFrenteMs != 0) &&
+         (millis() - ultimaValidaFrenteMs <= VENTANA_LECTURA_RECIENTE_MS);
 }
 
 bool hayParedIzq(uint16_t umbralMm) {

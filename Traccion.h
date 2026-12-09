@@ -51,7 +51,19 @@ long obtenerPulsosDer();
 bool huboFalloTraccion();
 
 void avanzarMilimetros(float distanciaMm, int velocidadBase = 130);
+// Avance de una casilla con pre-giro de centrado (solo si hay pared < 25 mm).
+void avanzarCasilla(float distanciaMm = 150.0f, int velocidadBase = 50);
+// Avance autónomo: comprueba que no haya pared frontal antes de moverse.
+void avanzarSeguro(float distanciaMm = 150.0f, int velocidadBase = 50);
 void girarGrados(float anguloGrados, int velocidadBase = 110);
+
+// Parada de emergencia: la app la activa desde el WebSocket. Los bucles
+// de movimiento la consultan para detenerse a mitad de una acción.
+void solicitarParadaEmergencia();
+void limpiarParadaEmergencia();
+bool paradaEmergenciaSolicitada();
+// true si el último avanzarSeguro no se ejecutó por pared frontal.
+bool huboBloqueoPared();
 
 void avanzar();
 void girarDerecha();
