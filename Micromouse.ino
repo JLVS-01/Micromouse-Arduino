@@ -17,7 +17,8 @@ static void ejecutarAccion(JsonObjectConst accion) {
     avanzar();
   } else if (strcmp(tipo, "avanzar_seguro") == 0) {
     float mm = accion["mm"] | 150.0f;
-    avanzarSeguro(mm, 50);
+    int velocidad = accion["velocidad"] | 50;
+    avanzarSeguro(mm, velocidad);
   } else if (strcmp(tipo, "retroceder") == 0) {
     avanzarMilimetros(-150.0f, 50);
   } else if (strcmp(tipo, "girar_izq") == 0) {
@@ -26,7 +27,8 @@ static void ejecutarAccion(JsonObjectConst accion) {
     girarDerecha();
   } else if (strcmp(tipo, "girar_grados") == 0) {
     float grados = accion["grados"] | 0.0f;
-    girarGrados(grados, 50);
+    int velocidad = accion["velocidad"] | 50;
+    girarGrados(grados, velocidad);
   } else if (strcmp(tipo, "detener") == 0) {
     detener(true);
   }
